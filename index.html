@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工筆畫小測驗</title>
+    <style>
+      /* 1. 基本網頁重設，清除預設邊距 */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      
+      body {
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        font-family: 'Kaiti', 'STKaiti', 'DFKai-SB', 'BiauKai', 'SimSun', serif; /* 優先使用古典標楷體 */
+        
+        /* 載入你的背景圖片 */
+        background-image: url('工筆畫小測驗-介面/封面背景.png');
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+      }
+
+      /* 2. 遮罩層 */
+      .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      /* 3. 主容器 */
+      .container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+      }
+
+      /* 4. 按鈕群組外框：控制整體按鈕在畫面中的位置 */
+      .main-menu {
+        position: absolute;
+        top: 58%;        /* 控制按鈕群組在畫面中下的垂直位置 */
+        left: 50%;       /* 居中基準線 */
+        transform: translate(-50%, 0); /* 水平精準置中 */
+        
+        display: flex;
+        flex-direction: column; /* 讓按鈕垂直排列 */
+        align-items: center;
+        gap: 48px;       /* 兩個按鈕之間的上下間距 */
+        
+        width: 24%;      /* 控制按鈕群組的寬度，比原來更寬 */
+        max-width: 360px;
+        min-width: 220px;
+      }
+
+      /* 5. 古風六角牛皮紙按鈕樣式 */
+      .text-btn {
+        --button-line: rgba(96, 67, 35, 0.95);
+        background-color: #ecc99e;
+        background-image:
+          radial-gradient(circle at 22% 20%, rgba(255,255,255,0.24), transparent 18%),
+          radial-gradient(circle at 78% 74%, rgba(255,255,255,0.16), transparent 20%),
+          linear-gradient(180deg, rgba(166, 142, 142, 0.08), transparent 40%, rgba(0,0,0,0.12)),
+          repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0, rgba(255,255,255,0.05) 1px, transparent 1px, transparent 9px);
+        background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+        background-blend-mode: normal, normal, multiply, soft-light;
+        border: 2px solid var(--button-line);
+        clip-path: polygon(7% 0%, 93% 0%, 100% 18%, 100% 82%, 93% 100%, 7% 100%, 0% 82%, 0% 18%);
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        padding: 18px 0;
+        width: 125%;
+        min-height: 92px;
+        cursor: pointer;
+        outline: none;
+        box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.18),
+                    0 14px 32px rgba(0, 0, 0, 0.18);
+        position: relative;
+        overflow: hidden;
+
+        /* 文字風格設定 */
+        color: #3a2b1a;
+        font-family: 'Kaiti', 'STKaiti', 'DFKai-SB', 'BiauKai', serif;
+        font-size: 2.1rem;
+        font-weight: 700;
+        letter-spacing: 10px;
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.18);
+        white-space: nowrap;
+        transition: all 0.2s ease;
+      }
+
+      .text-btn::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(90deg, transparent 20%, rgba(0,0,0,0.08) 22%, rgba(0,0,0,0.08) 24%, transparent 26%),
+          linear-gradient(0deg, transparent 18%, rgba(0,0,0,0.08) 20%, rgba(0,0,0,0.08) 22%, transparent 24%),
+          repeating-linear-gradient(45deg, rgba(0,0,0,0.03) 0, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 6px);
+        opacity: 0.4;
+        pointer-events: none;
+        clip-path: polygon(7% 0%, 93% 0%, 100% 18%, 100% 82%, 93% 100%, 7% 100%, 0% 82%, 0% 18%);
+      }
+
+      .text-btn::after {
+        content: '';
+        position: absolute;
+        inset: 9px;
+        pointer-events: none;
+      }
+
+      .text-btn .btn-inner {
+        position: relative;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 18px;
+      }
+
+      /* 6. 懸停與點擊效果 */
+      .text-btn:hover {
+        background: linear-gradient(180deg, rgba(237, 221, 184, 0.96), rgba(211, 182, 138, 0.94));
+        color: #2c1f13;
+        transform: translateY(-1px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4),
+                    0 14px 30px rgba(0, 0, 0, 0.16);
+      }
+
+      .text-btn:active {
+        transform: translateY(0);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4),
+                    0 6px 12px rgba(0, 0, 0, 0.12);
+      }
+    </style>
+</head>
+<body>
+
+  <div class="overlay"></div>
+
+  <div class="container">
+
+    <div class="main-menu">
+      <button class="text-btn" onclick="console.log('開始遊戲')">
+        <span class="btn-inner">開始遊戲</span>
+      </button>
+
+      <button class="text-btn" onclick="console.log('開啟設定')">
+        <span class="btn-inner">設定</span>
+      </button>
+    </div>
+
+  </div>
+
+</body>
+</html>

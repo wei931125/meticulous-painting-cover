@@ -1,0 +1,13 @@
+.btn-text {
+  /* 1. 換字型：可以換成電腦內建的古典楷體或襯線體 */
+  font-family: 'Kaiti', 'STKaiti', 'DFKai-SB', 'BiauKai', serif;
+
+  /* 2. 改大小：數字越大字越大，也可以用 px（例如 24px） */
+  font-size: 50px; 
+
+  /* 3. 變粗細：常用參數有 normal（常規）和 bold（粗體） */
+  font-weight: bold;
+
+  /* 4. 字距微調（加分項）：讓字與字之間有古典書法的呼吸感 */
+  letter-spacing: 4px; 
+}
